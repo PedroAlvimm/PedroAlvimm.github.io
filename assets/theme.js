@@ -1,9 +1,8 @@
 // Light/dark theme. Loaded in <head> without defer so the saved theme applies before the first paint.
-// With no saved choice, the page follows the system setting (see the prefers-color-scheme rules in styles.css).
+// Dark is the default for every visitor; light applies only after the visitor picks it.
 (function () {
   var KEY = "portfolio-theme";
   var root = document.documentElement;
-  var systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
   function readSaved() {
     try {
@@ -22,8 +21,7 @@
   }
 
   function currentTheme() {
-    if (root.dataset.theme === "light" || root.dataset.theme === "dark") return root.dataset.theme;
-    return systemLight && systemLight.matches ? "light" : "dark";
+    return root.dataset.theme === "light" ? "light" : "dark";
   }
 
   function syncButtons() {
@@ -35,8 +33,7 @@
     });
   }
 
-  var saved = readSaved();
-  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  root.dataset.theme = readSaved() === "light" ? "light" : "dark";
 
   document.addEventListener("click", function (event) {
     var button = event.target.closest && event.target.closest("[data-theme-toggle]");
@@ -48,5 +45,4 @@
   });
 
   document.addEventListener("DOMContentLoaded", syncButtons);
-  if (systemLight && systemLight.addEventListener) systemLight.addEventListener("change", syncButtons);
 })();

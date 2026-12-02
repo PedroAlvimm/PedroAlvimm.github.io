@@ -1,5 +1,5 @@
-/* Theme: dark is the default; light comes from the visitor's choice
-   (data-theme on <html>, set by assets/theme.js) or from the system setting. */
+/* Theme: dark is the default for every visitor; light applies only after the
+   visitor picks it (data-theme on <html>, set by assets/theme.js). */
 :root {
   color-scheme: dark;
   /* --ink tints surfaces and lines; --base tints overlays toward the page color. */
@@ -54,32 +54,6 @@
   --success-text: #166534;
   --well: rgb(var(--ink) / 0.04);
   --shadow: rgba(15, 23, 42, 0.08);
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --ink: 15 23 42;
-    --base: 246 247 251;
-    --bg: #f6f7fb;
-    --bg-2: #f1f3f9;
-    --bg-3: #eceff7;
-    --card: rgb(255 255 255 / 0.72);
-    --card-strong: #ffffff;
-    --card-end: rgb(255 255 255 / 0.86);
-    --border: rgb(var(--ink) / 0.1);
-    --border-strong: rgb(var(--ink) / 0.18);
-    --text: #0f172a;
-    --muted: #334155;
-    --subtle: #475569;
-    --highlight: #15803d;
-    --eyebrow: #4338ca;
-    --accent-text: #166534;
-    --danger-text: #b91c1c;
-    --success-text: #166534;
-    --well: rgb(var(--ink) / 0.04);
-    --shadow: rgba(15, 23, 42, 0.08);
-  }
 }
 
 * {
