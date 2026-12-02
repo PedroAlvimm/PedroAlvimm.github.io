@@ -59,6 +59,12 @@ function renderProjects() {
       project.technologies.forEach((technology) => {
         appendTextElement(techList, "span", technology);
       });
+      // The compact carousel cards show the first technologies and a "+N" chip; the list shows all.
+      const hiddenCount = project.technologies.length - 3;
+      if (hiddenCount > 0) {
+        const more = appendTextElement(techList, "span", `+${hiddenCount}`, "tech-more");
+        more.setAttribute("aria-label", `e mais ${hiddenCount} tecnologias`);
+      }
       article.append(techList);
       appendTextElement(article, "span", "Ver detalhes", "project-cta");
 
@@ -77,7 +83,8 @@ function setupProjectCarousel() {
   const status = carousel.querySelector("[data-carousel-status]");
   const currentLabel = carousel.querySelector("[data-carousel-current]");
   const toggleButton = carousel.querySelector("[data-carousel-toggle]");
-  const viewButton = carousel.querySelector("[data-carousel-view]");
+  const viewButtons = Array.from(carousel.querySelectorAll("[data-carousel-view]"));
+  const viewKey = "portfolio-projects-view";
   const interval = 6000;
   const tick = 100;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -186,18 +193,36 @@ function setupProjectCarousel() {
     render();
   });
 
-  viewButton.addEventListener("click", () => {
-    gridView = !gridView;
+  function setView(mode) {
+    gridView = mode === "list";
     carousel.classList.toggle("is-grid", gridView);
-    viewButton.setAttribute("aria-pressed", String(gridView));
-    viewButton.textContent = gridView ? "Ver em carrossel" : "Ver todos";
+    viewButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.carouselView === mode));
+    });
     elapsed = 0;
     if (!gridView) goTo(current);
     render();
+  }
+
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setView(button.dataset.carouselView);
+      try {
+        localStorage.setItem(viewKey, button.dataset.carouselView);
+      } catch (error) {
+        // Storage blocked: the choice lasts until the page closes.
+      }
+    });
   });
 
+  try {
+    if (localStorage.getItem(viewKey) === "list") setView("list");
+  } catch (error) {
+    // Storage blocked: start in the carousel.
+  }
+
   carousel.addEventListener("keydown", (event) => {
-    if (gridView || event.target.closest(".carousel-controls")) return;
+    if (gridView || event.target.closest(".carousel-toolbar")) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       next();
