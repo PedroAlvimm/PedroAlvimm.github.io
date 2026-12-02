@@ -2,6 +2,9 @@
   await import("./assets/batalha-naval-data.js?v=20261020-terminal-1").catch(console.error);
   await import("./assets/apura-data.js?v=20261031-apura-1").catch(console.error);
   await import("./assets/beacon-data.js?v=20261031-beacon-3").catch(console.error);
+  await import("./assets/notas-de-estudo-data.js?v=20261201-carrossel-1").catch(console.error);
+  await import("./assets/sorteio-fifa-data.js?v=20261201-carrossel-1").catch(console.error);
+  await import("./assets/pontoativo-data.js?v=20261201-carrossel-1").catch(console.error);
 document.documentElement.classList.add("has-js");
 
 const data = window.portfolioData || {};
@@ -20,8 +23,14 @@ function renderProjects() {
 
   container.replaceChildren(
     ...data.projects.map((project, index) => {
+      const slide = document.createElement("li");
+      slide.className = "project-slide";
+      slide.setAttribute("aria-roledescription", "slide");
+      slide.setAttribute("aria-label", `${index + 1} de ${data.projects.length}: ${project.title}`);
+
       const article = document.createElement("a");
-      article.className = "project-card project-link reveal";
+      article.className = "project-card project-link";
+      slide.append(article);
       article.href = `projetos/${project.slug}.html`;
       article.target = "_blank";
       article.rel = "noreferrer";
@@ -53,9 +62,193 @@ function renderProjects() {
       article.append(techList);
       appendTextElement(article, "span", "Ver detalhes", "project-cta");
 
-      return article;
+      return slide;
     }),
   );
+}
+
+function setupProjectCarousel() {
+  const carousel = document.querySelector("[data-carousel]");
+  const track = carousel?.querySelector(".projects-track");
+  if (!carousel || !track || !track.children.length) return;
+
+  const slides = Array.from(track.children);
+  const dotsContainer = carousel.querySelector("[data-carousel-dots]");
+  const status = carousel.querySelector("[data-carousel-status]");
+  const currentLabel = carousel.querySelector("[data-carousel-current]");
+  const toggleButton = carousel.querySelector("[data-carousel-toggle]");
+  const viewButton = carousel.querySelector("[data-carousel-view]");
+  const interval = 6000;
+  const tick = 100;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let current = 0;
+  let elapsed = 0;
+  let userPaused = reducedMotion.matches;
+  let hovering = false;
+  let focused = false;
+  let inView = false;
+  let gridView = false;
+  let programmaticScrollUntil = 0;
+
+  const pad = (value) => String(value).padStart(2, "0");
+  carousel.querySelector("[data-carousel-total]").textContent = pad(slides.length);
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel-dot";
+    dot.setAttribute("aria-label", `Ir para o projeto ${index + 1}: ${data.projects[index].title}`);
+    dot.addEventListener("click", () => goTo(index));
+    dotsContainer.append(dot);
+    return dot;
+  });
+
+  function maxScroll() {
+    return track.scrollWidth - track.clientWidth;
+  }
+
+  function isRunning() {
+    return !userPaused && !hovering && !focused && inView && !gridView && !document.hidden;
+  }
+
+  function render() {
+    currentLabel.textContent = pad(current + 1);
+    dots.forEach((dot, index) => {
+      const active = index === current;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    carousel.style.setProperty("--carousel-progress", String(elapsed / interval));
+    carousel.classList.toggle("is-paused", !isRunning());
+    toggleButton.classList.toggle("is-paused", userPaused);
+    toggleButton.setAttribute("aria-label", userPaused ? "Retomar rotação automática" : "Pausar rotação automática");
+    status.setAttribute("aria-live", isRunning() ? "off" : "polite");
+  }
+
+  function goTo(index) {
+    const target = (index + slides.length) % slides.length;
+    elapsed = 0;
+    current = target;
+    // Ignore the scroll events of our own smooth scroll, or the counter would flicker backwards.
+    programmaticScrollUntil = performance.now() + 1500;
+    track.scrollTo({
+      left: Math.min(slides[target].offsetLeft, maxScroll()),
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+    render();
+  }
+
+  function next() {
+    // When the last cards are already visible, the next step starts over.
+    if (track.scrollLeft >= maxScroll() - 4) goTo(0);
+    else goTo(current + 1);
+  }
+
+  function previous() {
+    goTo(current - 1);
+  }
+
+  let scrollFrame = 0;
+  track.addEventListener(
+    "scroll",
+    () => {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        if (gridView || performance.now() < programmaticScrollUntil) return;
+        const left = track.scrollLeft;
+        let nearest = 0;
+        slides.forEach((slide, index) => {
+          if (Math.abs(slide.offsetLeft - left) < Math.abs(slides[nearest].offsetLeft - left)) nearest = index;
+        });
+        // At the far end, the active dot follows the last card the user scrolled to.
+        if (left >= maxScroll() - 4 && current > nearest) nearest = current;
+        if (nearest !== current) {
+          current = nearest;
+          render();
+        }
+      });
+    },
+    { passive: true },
+  );
+
+  track.addEventListener("scrollend", () => {
+    programmaticScrollUntil = 0;
+  });
+
+  carousel.querySelector("[data-carousel-next]").addEventListener("click", next);
+  carousel.querySelector("[data-carousel-prev]").addEventListener("click", previous);
+
+  toggleButton.addEventListener("click", () => {
+    userPaused = !userPaused;
+    elapsed = 0;
+    render();
+  });
+
+  viewButton.addEventListener("click", () => {
+    gridView = !gridView;
+    carousel.classList.toggle("is-grid", gridView);
+    viewButton.setAttribute("aria-pressed", String(gridView));
+    viewButton.textContent = gridView ? "Ver em carrossel" : "Ver todos";
+    elapsed = 0;
+    if (!gridView) goTo(current);
+    render();
+  });
+
+  carousel.addEventListener("keydown", (event) => {
+    if (gridView || event.target.closest(".carousel-controls")) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      next();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      previous();
+    }
+  });
+
+  carousel.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") hovering = true;
+    render();
+  });
+  carousel.addEventListener("pointerleave", () => {
+    hovering = false;
+    render();
+  });
+  carousel.addEventListener("focusin", () => {
+    focused = true;
+    render();
+  });
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) focused = false;
+    render();
+  });
+  track.addEventListener("touchstart", () => {
+    elapsed = 0;
+  }, { passive: true });
+
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting;
+      render();
+    },
+    { threshold: 0.35 },
+  ).observe(carousel);
+
+  document.addEventListener("visibilitychange", render);
+  reducedMotion.addEventListener?.("change", (event) => {
+    if (event.matches) userPaused = true;
+    render();
+  });
+
+  window.setInterval(() => {
+    if (!isRunning()) return;
+    elapsed += tick;
+    if (elapsed >= interval) next();
+    else carousel.style.setProperty("--carousel-progress", String(elapsed / interval));
+  }, tick);
+
+  render();
 }
 
 function renderSkills() {
@@ -112,6 +305,7 @@ function renderCertifications() {
 }
 
 renderProjects();
+setupProjectCarousel();
 renderSkills();
 renderCertifications();
 

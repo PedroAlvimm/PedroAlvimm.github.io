@@ -736,10 +736,198 @@ h3 {
   padding-left: 1.1rem;
 }
 
-.projects-grid {
+.projects-carousel {
+  --carousel-gap: 1rem;
+  --carousel-progress: 0;
+  --slides-per-view: 2;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.carousel-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--subtle);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-status strong {
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-button,
+.carousel-text-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease),
+    background 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+
+.carousel-text-button {
+  padding: 0 0.95rem;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.carousel-button:hover,
+.carousel-text-button:hover {
+  border-color: rgba(99, 102, 241, 0.55);
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.carousel-button:active {
+  transform: scale(0.94);
+}
+
+.carousel-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-button .icon-pause,
+.carousel-button .icon-play {
+  fill: currentColor;
+  stroke: none;
+}
+
+.carousel-button .icon-play,
+.carousel-button.is-paused .icon-pause {
+  display: none;
+}
+
+.carousel-button.is-paused .icon-play {
+  display: block;
+}
+
+.projects-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--slides-per-view) - 1) * var(--carousel-gap)) / var(--slides-per-view));
+  gap: var(--carousel-gap);
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.projects-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-slide {
+  display: flex;
+  scroll-snap-align: start;
+}
+
+.project-slide > .project-card {
+  flex: 1;
+}
+
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.carousel-dot {
+  position: relative;
+  width: 0.65rem;
+  height: 0.65rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition:
+    width 260ms var(--ease),
+    background 260ms var(--ease);
+}
+
+/* Larger invisible hit area for touch. */
+.carousel-dot::before {
+  position: absolute;
+  inset: -0.6rem -0.2rem;
+  content: "";
+}
+
+.carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.carousel-dot.is-active {
+  width: 2.4rem;
+  background: rgba(99, 102, 241, 0.32);
+}
+
+.carousel-dot.is-active::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--secondary), var(--highlight));
+  content: "";
+  transform: scaleX(var(--carousel-progress));
+  transform-origin: left center;
+  transition: transform 100ms linear;
+}
+
+.projects-carousel.is-paused .carousel-dot.is-active::after {
+  transform: scaleX(1);
+  opacity: 0.85;
+}
+
+.projects-carousel.is-grid .projects-track {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(var(--slides-per-view), minmax(0, 1fr));
+  grid-auto-columns: auto;
+  overflow: visible;
+}
+
+.projects-carousel.is-grid .carousel-button,
+.projects-carousel.is-grid .carousel-dots,
+.projects-carousel.is-grid .carousel-status {
+  visibility: hidden;
+}
+
+.projects-carousel.is-grid .carousel-button {
+  display: none;
 }
 
 .project-card {
@@ -1564,7 +1752,6 @@ h3 {
   .about-layout,
   .contact-layout,
   .experience-grid,
-  .projects-grid,
   .project-detail-grid,
   .resume-panel {
     grid-template-columns: 1fr;
@@ -1572,6 +1759,15 @@ h3 {
 
   .resume-actions {
     justify-content: flex-start;
+  }
+
+  .projects-carousel {
+    --slides-per-view: 1;
+  }
+
+  /* Let the next card peek in so swiping is discoverable. */
+  .projects-carousel:not(.is-grid) .projects-track {
+    grid-auto-columns: 88%;
   }
 }
 
