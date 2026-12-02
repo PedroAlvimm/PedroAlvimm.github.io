@@ -29,7 +29,7 @@
     />
     <meta name="twitter:image" content="assets/pedro-profile.jpg" />
     <link rel="preload" href="assets/pedro-profile.webp" as="image" />
-    <link rel="stylesheet" href="styles.css?v=20260907-formacoes-1" />
+    <link rel="stylesheet" href="styles.css?v=20261201-carrossel-1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -301,7 +301,37 @@
             <p class="eyebrow">Projetos</p>
             <h2 id="projects-title">Projetos constru&iacute;dos em torno de automa&ccedil;&atilde;o, intelig&ecirc;ncia, inclus&atilde;o e sa&uacute;de.</h2>
           </div>
-          <div class="projects-grid" data-render="projects"></div>
+          <div
+            class="projects-carousel reveal"
+            data-carousel
+            role="region"
+            aria-roledescription="carrossel"
+            aria-label="Projetos"
+          >
+            <div class="carousel-toolbar">
+              <p class="carousel-status" data-carousel-status aria-live="off">
+                <strong data-carousel-current>01</strong>
+                <span aria-hidden="true">/</span>
+                <span class="sr-only">de</span>
+                <span data-carousel-total>00</span>
+              </p>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-text-button" data-carousel-view aria-pressed="false">Ver todos</button>
+                <button type="button" class="carousel-button" data-carousel-toggle aria-label="Pausar rota&ccedil;&atilde;o autom&aacute;tica">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                </button>
+                <button type="button" class="carousel-button" data-carousel-prev aria-label="Projeto anterior">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="carousel-button" data-carousel-next aria-label="Pr&oacute;ximo projeto">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+            <ul class="projects-track" data-render="projects"></ul>
+            <div class="carousel-dots" data-carousel-dots></div>
+          </div>
         </section>
 
         <section class="section" id="skills" aria-labelledby="skills-title">
@@ -432,6 +462,6 @@
       </main>
     </div>
     <script src="assets/portfolio-data.js?v=20260907-formacoes-1"></script>
-    <script src="script.js?v=20261031-beacon-3" defer></script>
+    <script src="script.js?v=20261201-carrossel-1" defer></script>
   </body>
 </html>
