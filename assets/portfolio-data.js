@@ -603,7 +603,7 @@ window.portfolioData = {
     },
     {
       category: "Front-end",
-      items: ["HTML", "CSS", "React", "Vite", "Tailwind CSS", "shadcn/ui", "Leaflet", "Tkinter"],
+      items: ["HTML", "CSS", "React", "Tailwind CSS", "Leaflet", "Tkinter"],
     },
     {
       category: "Back-end e APIs",
@@ -629,6 +629,10 @@ window.portfolioData = {
       items: ["PostgreSQL", "MySQL", "Supabase"],
     },
     {
+      category: "Jogos",
+      items: ["Godot Engine"],
+    },
+    {
       category: "Ferramentas e DevOps",
       items: [
         "Git",
@@ -638,29 +642,10 @@ window.portfolioData = {
         "VS Code",
         "Pytest",
         "Vitest",
-        "Ruff",
         "Playwright",
         "Cloudflare",
         "PowerShell",
         "Windows",
-      ],
-    },
-    {
-      category: "Jogos",
-      items: ["Godot Engine"],
-    },
-    {
-      category: "Conceitos",
-      items: [
-        "POO",
-        "Análise de Dados",
-        "Bancos de Dados",
-        "Fundamentos de IA",
-        "RAG",
-        "Sistemas multiagentes",
-        "Testes automatizados",
-        "Acessibilidade digital",
-        "Engenharia de Software",
       ],
     },
   ],

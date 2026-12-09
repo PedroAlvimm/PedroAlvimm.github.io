@@ -282,10 +282,9 @@ const stackAreas = {
   "Front-end": { accent: "#22d3ee", span: 4 },
   "Back-end e APIs": { accent: "#34d399", span: 3 },
   "Dados e IA": { accent: "#fbbf24", span: 3 },
-  "Bancos de dados": { accent: "#60a5fa", span: 2 },
-  "Ferramentas e DevOps": { accent: "#c084fc", span: 4 },
-  Jogos: { accent: "#f87171", span: 2 },
-  Conceitos: { accent: "#94a3b8", span: 4 },
+  "Bancos de dados": { accent: "#60a5fa", span: 3 },
+  "Ferramentas e DevOps": { accent: "#c084fc", span: 6 },
+  Jogos: { accent: "#f87171", span: 3 },
 };
 
 function stackLogo(name) {
@@ -337,19 +336,7 @@ function renderSkills() {
   const container = document.querySelector('[data-render="skills"]');
   if (!container || !Array.isArray(data.skills)) return;
 
-  const techGroups = data.skills.filter((group) => group.category !== "Conceitos");
-  const allTech = techGroups.flatMap((group) => group.items);
-
-  const summary = document.querySelector("[data-stack-summary]");
-  if (summary) {
-    summary.replaceChildren();
-    appendTextElement(summary, "strong", String(allTech.length));
-    summary.append(" tecnologias em ");
-    appendTextElement(summary, "strong", String(techGroups.length));
-    summary.append(" áreas");
-    const legend = appendTextElement(summary, "span", "usadas nos projetos deste portfólio", "stack-legend");
-    legend.prepend(document.createElement("i"));
-  }
+  const allTech = data.skills.flatMap((group) => group.items);
 
   // Two rows of logos that loop in opposite directions; each row is doubled for a seamless loop.
   const marquee = document.querySelector("[data-stack-marquee]");
@@ -383,15 +370,6 @@ function renderSkills() {
       appendTextElement(header, "h3", group.category);
       appendTextElement(header, "span", String(group.items.length).padStart(2, "0"), "stack-count");
       article.append(header);
-
-      if (group.category === "Conceitos") {
-        article.classList.add("is-concepts");
-        const chips = document.createElement("div");
-        chips.className = "stack-chips";
-        group.items.forEach((item) => appendTextElement(chips, "span", item));
-        article.append(chips);
-        return article;
-      }
 
       const list = document.createElement("ul");
       list.className = "stack-tiles";
