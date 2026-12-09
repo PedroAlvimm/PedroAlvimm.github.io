@@ -276,23 +276,142 @@ function setupProjectCarousel() {
   render();
 }
 
+// Accent color and width (out of 6 columns) of each skills card.
+const stackAreas = {
+  Linguagens: { accent: "#818cf8", span: 2 },
+  "Front-end": { accent: "#22d3ee", span: 4 },
+  "Back-end e APIs": { accent: "#34d399", span: 3 },
+  "Dados e IA": { accent: "#fbbf24", span: 3 },
+  "Bancos de dados": { accent: "#60a5fa", span: 2 },
+  "Ferramentas e DevOps": { accent: "#c084fc", span: 4 },
+  Jogos: { accent: "#f87171", span: 2 },
+  Conceitos: { accent: "#94a3b8", span: 4 },
+};
+
+function stackLogo(name) {
+  const icon = window.stackIcons?.[name];
+  const holder = document.createElement("span");
+  holder.className = "stack-logo";
+
+  const monogram = (text, bg, fg) => {
+    holder.classList.add("is-monogram");
+    holder.style.setProperty("--mono-bg", bg);
+    holder.style.setProperty("--mono-fg", fg);
+    holder.textContent = text;
+  };
+
+  if (!icon) {
+    monogram(name.slice(0, 2), "#334155", "#ffffff");
+  } else if (icon.mono) {
+    monogram(icon.mono, icon.bg, icon.fg);
+  } else if (icon.si) {
+    // Single-color logo painted with the brand color through a CSS mask.
+    const mark = document.createElement("span");
+    mark.className = "stack-logo-mask";
+    mark.style.setProperty("--logo", `url("${icon.src}")`);
+    mark.style.setProperty("--brand", icon.color);
+    holder.append(mark);
+  } else {
+    const image = document.createElement("img");
+    image.src = icon.src;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      image.remove();
+      monogram(name.slice(0, 2), "#334155", "#ffffff");
+    });
+    holder.append(image);
+  }
+  return holder;
+}
+
+function projectsUsing(name) {
+  const aliases = [name, ...(window.stackIcons?.[name]?.aliases || [])].map((item) => item.toLowerCase());
+  return (data.projects || [])
+    .filter((project) => project.technologies?.some((tech) => aliases.includes(tech.toLowerCase())))
+    .map((project) => project.title);
+}
+
 function renderSkills() {
   const container = document.querySelector('[data-render="skills"]');
   if (!container || !Array.isArray(data.skills)) return;
 
+  const techGroups = data.skills.filter((group) => group.category !== "Conceitos");
+  const allTech = techGroups.flatMap((group) => group.items);
+
+  const summary = document.querySelector("[data-stack-summary]");
+  if (summary) {
+    summary.replaceChildren();
+    appendTextElement(summary, "strong", String(allTech.length));
+    summary.append(" tecnologias em ");
+    appendTextElement(summary, "strong", String(techGroups.length));
+    summary.append(" áreas");
+    const legend = appendTextElement(summary, "span", "usadas nos projetos deste portfólio", "stack-legend");
+    legend.prepend(document.createElement("i"));
+  }
+
+  // Two rows of logos that loop in opposite directions; each row is doubled for a seamless loop.
+  const marquee = document.querySelector("[data-stack-marquee]");
+  if (marquee) {
+    const half = Math.ceil(allTech.length / 2);
+    marquee.replaceChildren(
+      ...[allTech.slice(0, half), allTech.slice(half)].map((row, index) => {
+        const track = document.createElement("div");
+        track.className = `stack-marquee-row${index === 1 ? " is-reverse" : ""}`;
+        [...row, ...row].forEach((name) => {
+          const item = document.createElement("span");
+          item.className = "stack-marquee-item";
+          item.append(stackLogo(name));
+          appendTextElement(item, "span", name);
+          track.append(item);
+        });
+        return track;
+      }),
+    );
+  }
+
   container.replaceChildren(
-    ...data.skills.map((skillGroup) => {
+    ...data.skills.map((group) => {
+      const area = stackAreas[group.category] || { accent: "#94a3b8", span: 3 };
       const article = document.createElement("article");
-      article.className = "skill-card reveal";
-      appendTextElement(article, "h3", skillGroup.category);
+      article.className = "stack-card reveal";
+      article.style.setProperty("--accent", area.accent);
+      article.style.setProperty("--span", String(area.span));
 
-      const badges = document.createElement("div");
-      badges.className = "skill-badges";
-      skillGroup.items.forEach((item) => {
-        appendTextElement(badges, "span", item);
+      const header = document.createElement("header");
+      appendTextElement(header, "h3", group.category);
+      appendTextElement(header, "span", String(group.items.length).padStart(2, "0"), "stack-count");
+      article.append(header);
+
+      if (group.category === "Conceitos") {
+        article.classList.add("is-concepts");
+        const chips = document.createElement("div");
+        chips.className = "stack-chips";
+        group.items.forEach((item) => appendTextElement(chips, "span", item));
+        article.append(chips);
+        return article;
+      }
+
+      const list = document.createElement("ul");
+      list.className = "stack-tiles";
+      group.items.forEach((name) => {
+        const tile = document.createElement("li");
+        tile.className = "stack-tile";
+        tile.append(stackLogo(name));
+        appendTextElement(tile, "span", name, "stack-name");
+
+        const used = projectsUsing(name);
+        if (used.length) {
+          tile.classList.add("is-used");
+          tile.title = `Usada em: ${used.join(", ")}`;
+          const badge = appendTextElement(tile, "span", String(used.length), "stack-used");
+          badge.setAttribute("aria-hidden", "true");
+          appendTextElement(tile, "span", `, usada em ${used.length} projeto${used.length > 1 ? "s" : ""}: ${used.join(", ")}`, "sr-only");
+        }
+        list.append(tile);
       });
-      article.append(badges);
-
+      article.append(list);
       return article;
     }),
   );
