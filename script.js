@@ -49,7 +49,7 @@ function renderProjects() {
         article.append(media);
       }
 
-      appendTextElement(article, "div", String(index + 1).padStart(2, "0"), "project-index");
+      appendTextElement(article, "div", [String(index + 1).padStart(2, "0"), project.period].filter(Boolean).join(" / "), "project-index");
       appendTextElement(article, "h3", project.title);
       appendTextElement(article, "p", project.description);
 
@@ -66,7 +66,7 @@ function renderProjects() {
         more.setAttribute("aria-label", `e mais ${hiddenCount} tecnologias`);
       }
       article.append(techList);
-      appendTextElement(article, "span", "Ver detalhes", "project-cta");
+      appendTextElement(article, "span", "Ver detalhes \u2197", "project-cta");
 
       return slide;
     }),
