@@ -179,13 +179,7 @@ h1 .accent {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  filter: grayscale(1) contrast(1.05);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  transition: filter 600ms var(--ease);
-}
-
-.hero-portrait:hover img {
-  filter: grayscale(0);
 }
 
 .hero-content {
