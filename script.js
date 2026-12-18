@@ -652,17 +652,19 @@ contactForm?.addEventListener("submit", async (event) => {
     return;
   }
 
-  submitButton?.classList.add("is-loading");
-  submitButton?.setAttribute("aria-busy", "true");
-  if (submitButton) submitButton.querySelector("span").textContent = "Enviando...";
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const message = form.elements.message.value.trim();
+  const subject = `Contato pelo portfólio - ${name}`;
+  const body = `${message}\n\n${name}\n${email}`;
 
-  await new Promise((resolve) => window.setTimeout(resolve, 720));
+  window.location.href =
+    `mailto:pedroreis55alvim@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  submitButton?.classList.remove("is-loading");
-  submitButton?.setAttribute("aria-busy", "false");
-  if (submitButton) submitButton.querySelector("span").textContent = "Enviar Mensagem";
-  if (formStatus) formStatus.textContent = "Mensagem preparada. Pedro pode conectar este formulário a um backend depois.";
-  form.reset();
+  if (formStatus) {
+    formStatus.textContent =
+      "Seu aplicativo de e-mail foi aberto com a mensagem pronta. Se nada abriu, escreva para pedroreis55alvim@gmail.com.";
+  }
 });
 
 })();
