@@ -4,7 +4,7 @@
   await import("./assets/beacon-data.js?v=20261031-beacon-3").catch(console.error);
   await import("./assets/notas-de-estudo-data.js?v=20261201-carrossel-1").catch(console.error);
   await import("./assets/sorteio-fifa-data.js?v=20261201-carrossel-1").catch(console.error);
-  await import("./assets/pontoativo-data.js?v=20261201-carrossel-1").catch(console.error);
+  await import("./assets/pontoativo-data.js?v=20261218-readme-1").catch(console.error);
 document.documentElement.classList.add("has-js");
 
 const data = window.portfolioData || {};

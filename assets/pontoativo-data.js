@@ -6,11 +6,11 @@
     title: "PontoAtivo",
     slug: "pontoativo",
     period: "2026 - Atual",
-    technologies: ["Python", "RAG", "ChromaDB", "multilingual-E5", "Ollama", "Leaflet", "Sistema multiagentes"],
+    technologies: ["Python", "RAG", "ChromaDB", "multilingual-E5", "DeepSeek", "MapLibre", "SQLite", "Docker", "Sistema multiagentes"],
     goal:
       "Ajudar pessoas a descobrir onde praticar atividade física no Distrito Federal, com informações de acessibilidade e respostas sempre apoiadas em fontes oficiais.",
     description:
-      "Mapa esportivo e inclusivo do DF com cerca de 3.900 locais, agenda de encontros e um assistente com RAG que responde a partir de documentos oficiais, cita as fontes e diz “não sei” quando elas não bastam.",
+      "Projeto acadêmico do Challenge 2 (CBL) com a Big Idea Qualidade de Vida: mapa esportivo e inclusivo do DF com 3.898 locais, agenda de encontros e um assistente com RAG que responde a partir de 39 documentos oficiais, cita as fontes e diz “não sei” quando elas não bastam.",
     cover: "assets/projects/pontoativo/pontoativo-inicio.webp",
     demo: "https://pedroalvimm.github.io/notas-de-estudo/ponto-ativo.html",
     demoLabel: "Diário do projeto",
@@ -50,13 +50,25 @@
         title: "As três partes",
         items: [
           "Mapa: PECs, quadras, campos, parques, parquinhos, Centros Olímpicos e espaços comunitários, com filtros e informações de acessibilidade.",
-          "Assistente: busca em 25 documentos oficiais e responde citando a fonte de cada frase.",
-          "Encontros: contas, preferências e agenda para marcar atividades e encontrar parceiros, com previsão do tempo e aviso de feriado.",
+          "Assistente: busca em 39 documentos oficiais, responde citando as fontes e pede esclarecimento quando a pergunta é ambígua.",
+          "Encontros: contas, preferências e agenda para marcar atividades e encontrar parceiros, com previsão do tempo, qualidade do ar e aviso de feriado.",
         ],
       },
       {
         title: "Como o assistente responde",
-        text: "As fontes passam por limpeza e divisão em trechos, viram vetores com o modelo multilingual-E5 e ficam guardadas no ChromaDB. A cada pergunta, cinco agentes em sequência (interpretação, pesquisa, análise, validação e comunicação) buscam os trechos certos e escrevem a resposta com o Gemma rodando localmente pelo Ollama. O assistente também lê cartazes enviados como imagem.",
+        text: "As fontes passam por limpeza e divisão em trechos, viram vetores com o modelo multilingual-E5 e ficam guardadas no ChromaDB. A cada pergunta, cinco agentes em sequência (interpretação, pesquisa, análise, validação e comunicação) buscam os trechos certos e escrevem a resposta com um modelo de linguagem (o DeepSeek por padrão, com alternativas configuráveis). O assistente também lê cartazes enviados como imagem, um recurso experimental com limitações documentadas.",
+      },
+      {
+        title: "Planejamento do trajeto",
+        items: [
+          "Previsão do tempo, índice UV e qualidade do ar pelo Open-Meteo.",
+          "Feriados nacionais pela BrasilAPI.",
+          "Rotas a pé ou para cadeira de rodas pelo openrouteservice.",
+        ],
+      },
+      {
+        title: "Arquitetura",
+        text: "A interface usa HTML, CSS, JavaScript e MapLibre. O backend em Python serve o site e as APIs e guarda contas e encontros em SQLite. A aplicação roda com Docker Compose e tem guia de implantação na Azure, com monitoramento.",
       },
       {
         title: "Decisões guiadas por experimentos",
@@ -69,6 +81,10 @@
           "Localização usada só para calcular rotas, depois da permissão da pessoa, e enviada no corpo da requisição.",
           "O sistema avisa que as fontes não confirmam vagas, horários ou acessibilidade em tempo real.",
         ],
+      },
+      {
+        title: "Equipe",
+        text: "Victoria Ferreira, Pedro Alvim, Marcos Bittar e Rebeca Vitória.",
       },
     ],
   });
