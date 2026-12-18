@@ -276,15 +276,15 @@ function setupProjectCarousel() {
   render();
 }
 
-// Accent color and width (out of 6 columns) of each skills card.
+// Width (out of 6 columns) of each skills card.
 const stackAreas = {
-  Linguagens: { accent: "#818cf8", span: 2 },
-  "Front-end": { accent: "#22d3ee", span: 4 },
-  "Back-end e APIs": { accent: "#34d399", span: 3 },
-  "Dados e IA": { accent: "#fbbf24", span: 3 },
-  "Bancos de dados": { accent: "#60a5fa", span: 3 },
-  "Ferramentas e DevOps": { accent: "#c084fc", span: 6 },
-  Jogos: { accent: "#f87171", span: 3 },
+  Linguagens: 2,
+  "Front-end": 4,
+  "Back-end e APIs": 3,
+  "Dados e IA": 3,
+  "Bancos de dados": 3,
+  Jogos: 3,
+  "Ferramentas e DevOps": 6,
 };
 
 function stackLogo(name) {
@@ -360,11 +360,10 @@ function renderSkills() {
 
   container.replaceChildren(
     ...data.skills.map((group) => {
-      const area = stackAreas[group.category] || { accent: "#94a3b8", span: 3 };
+      const span = stackAreas[group.category] || 3;
       const article = document.createElement("article");
       article.className = "stack-card reveal";
-      article.style.setProperty("--accent", area.accent);
-      article.style.setProperty("--span", String(area.span));
+      article.style.setProperty("--span", String(span));
 
       const header = document.createElement("header");
       appendTextElement(header, "h3", group.category);
