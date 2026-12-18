@@ -13,7 +13,7 @@
       content="Pedro Alvim, Desenvolvedor de Software, Intelig&ecirc;ncia Artificial, Desenvolvedor Java, Desenvolvedor Python, Acessibilidade, Tecnologia em Sa&uacute;de, An&aacute;lise de Dados, Brasil"
     />
     <meta name="author" content="Pedro Alvim" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#0b0d12" />
     <meta property="og:title" content="Pedro Alvim | Software, IA e Tecnologia em Sa&uacute;de" />
     <meta
       property="og:description"
@@ -28,10 +28,24 @@
       content="Profissional de Educa&ccedil;&atilde;o F&iacute;sica, estudante de tecnologia e futuro desenvolvedor de software criando produtos digitais centrados em pessoas."
     />
     <meta name="twitter:image" content="assets/pedro-profile.jpg" />
-    <link rel="preload" href="assets/pedro-profile.webp" as="image" />
+    <link rel="preload" href="assets/oriental/cena.webp" as="image" />
     <script src="assets/theme.js?v=20261202-tema-2"></script>
     <link rel="stylesheet" href="styles.css?v=20261218-stack-3" />
     <link rel="stylesheet" href="redesign.css?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="oriental.css?v=2" />
+    <script>
+      // Abertura com corte de katana: na primeira visita da aba ou com ?intro, e nunca com "reduzir movimento".
+      (function () {
+        try {
+          var forced = /[?&]intro\b/.test(location.search);
+          var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (forced || (!calm && !sessionStorage.getItem("ki-visto"))) document.documentElement.classList.add("ki-play");
+        } catch (error) {}
+      })();
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,6 +78,43 @@
     </script>
   </head>
   <body>
+    <div class="ki" aria-hidden="true">
+      <div class="ki-half ki-a">
+        <div class="fake">
+          <div class="fake-page">
+            <p class="fake-name">Nome Sobrenome</p>
+            <p class="fake-role">Curr&iacute;culo</p>
+            <p class="fake-contact">email@exemplo.com &middot; (00) 00000-0000 &middot; Cidade, UF</p>
+            <hr />
+            <p class="fake-h">Objetivo</p>
+            <span class="fake-line" style="width: 92%"></span>
+            <span class="fake-line" style="width: 70%"></span>
+            <p class="fake-h">Experi&ecirc;ncia</p>
+            <span class="fake-line short" style="width: 40%"></span>
+            <span class="fake-line" style="width: 88%"></span>
+            <span class="fake-line" style="width: 76%"></span>
+            <span class="fake-line short" style="width: 36%"></span>
+            <span class="fake-line" style="width: 84%"></span>
+            <p class="fake-h">Forma&ccedil;&atilde;o</p>
+            <span class="fake-line" style="width: 64%"></span>
+            <span class="fake-line" style="width: 52%"></span>
+            <p class="fake-h">Habilidades</p>
+            <span class="fake-line" style="width: 80%"></span>
+            <span class="fake-line" style="width: 58%"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ki-half ki-b"></div>
+      <div class="ki-flash"></div>
+      <div class="ki-blade"></div>
+      <button class="ki-skip" type="button" tabindex="-1">Pular</button>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="kumo" viewBox="0 0 240 90">
+        <path fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.5" d="M18 74c-12 0-14-20 2-22-2-18 22-26 36-14 6-20 38-24 48-4 10-18 44-16 48 6 16-12 42-4 38 16 20-2 28 18 10 20z" />
+        <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M56 60c0-10 14-10 14-1 0 6-9 6-9 0M104 56c0-10 15-10 15-1 0 6-9 6-9 0M154 62c0-9 13-9 13 0 0 5-8 5-8 0" />
+      </symbol>
+    </svg>
     <a class="skip-link" href="#main">Pular para o conte&uacute;do</a>
     <div class="site-shell">
       <aside class="sidebar" id="sidebar-navigation" aria-label="Navega&ccedil;&atilde;o principal" aria-hidden="true">
@@ -120,9 +171,23 @@
       <main id="main">
         <section class="hero section" id="home" aria-labelledby="hero-title">
           <div class="hero-backdrop" aria-hidden="true"></div>
+          <div class="hero-clouds" aria-hidden="true">
+            <svg viewBox="0 0 240 90"><use href="#kumo" /></svg>
+            <svg viewBox="0 0 240 90"><use href="#kumo" /></svg>
+            <svg viewBox="0 0 240 90"><use href="#kumo" /></svg>
+            <svg viewBox="0 0 240 90"><use href="#kumo" /></svg>
+          </div>
+          <div class="hero-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hero-waves" aria-hidden="true">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+              <path fill="none" stroke="var(--wave-line)" stroke-width="1.5" d="M0 64C120 28 240 28 360 58S600 94 720 60 960 26 1080 56 1320 92 1440 60" />
+              <path fill="var(--bg)" stroke="var(--wave-line)" stroke-width="1.5" d="M0 88C90 60 180 56 270 80c60 16 110-10 130-22 20-12 50-8 52 6-12-4-22 2-14 10 32 26 162 26 282 8 120-18 180-24 270-2 60 16 110-10 130-22 20-12 50-8 52 6-12-4-22 2-14 10 32 26 162 26 282 10V120H0Z" />
+            </svg>
+          </div>
           <div class="hero-content reveal">
             <p class="eyebrow hero-hello"><span class="dot" aria-hidden="true"></span>Ol&aacute;, eu sou</p>
             <h1 id="hero-title"><span>Pedro</span> <span class="accent">Alvim</span></h1>
+            <p class="hero-kanji" lang="ja" aria-hidden="true">人工知能・開発</p>
             <p class="hero-subtitle">Profissional de Educa&ccedil;&atilde;o F&iacute;sica, estudante de tecnologia e futuro desenvolvedor de software.</p>
             <p class="hero-copy">
               Construindo solu&ccedil;&otilde;es que conectam sa&uacute;de, acessibilidade, intelig&ecirc;ncia artificial e engenharia de software.
@@ -144,15 +209,6 @@
             </div>
           </div>
 
-          <figure class="hero-portrait reveal" aria-label="Foto profissional de Pedro Alvim">
-            <img
-              src="assets/pedro-profile.webp"
-              width="920"
-              height="1380"
-              alt="Foto profissional de Pedro Alvim"
-              fetchpriority="high"
-            />
-          </figure>
 
           <div class="hero-strip" aria-label="Localiza&ccedil;&atilde;o e redes">
             <a class="hero-scroll" href="#about"><span class="hero-scroll-icon" aria-hidden="true">&darr;</span>Role para descobrir</a>
@@ -172,13 +228,23 @@
           </div>
         </div>
 
-        <section class="section about-section" id="about" aria-labelledby="about-title">
+        <section class="section about-section" id="about" data-mark="侍" aria-labelledby="about-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">01 / Sobre mim</p>
+            <p class="eyebrow" data-kanji="一">01 / Sobre mim</p>
             <h2 id="about-title">Uma trajet&oacute;ria humana rumo ao <em>software.</em></h2>
           </div>
           <div class="about-layout">
             <div class="about-card reveal">
+              <figure class="about-portrait" aria-label="Foto profissional de Pedro Alvim">
+                <img
+                  src="assets/pedro-profile.webp"
+                  width="920"
+                  height="1380"
+                  alt="Foto profissional de Pedro Alvim"
+                  loading="lazy"
+                />
+                <span class="hero-seal" lang="ja" aria-hidden="true">開<br />発</span>
+              </figure>
               <p>
                 Pedro Alvim &eacute; graduado em Educa&ccedil;&atilde;o F&iacute;sica pela Universidade Cat&oacute;lica de Bras&iacute;lia, estuda An&aacute;lise e Desenvolvimento de Sistemas, participa da Resid&ecirc;ncia em IA Bras&iacute;lia e cursa MBA em Ci&ecirc;ncia de Dados e Intelig&ecirc;ncia Artificial.
               </p>
@@ -209,9 +275,9 @@
           </div>
         </section>
 
-        <section class="section" id="education" aria-labelledby="education-title">
+        <section class="section" id="education" data-mark="学" aria-labelledby="education-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">02 / Forma&ccedil;&atilde;o</p>
+            <p class="eyebrow" data-kanji="二">02 / Forma&ccedil;&atilde;o</p>
             <h2 id="education-title">Crescimento acad&ecirc;mico entre sa&uacute;de e <em>tecnologia.</em></h2>
           </div>
           <div class="timeline">
@@ -284,9 +350,9 @@
           </div>
         </section>
 
-        <section class="section" id="experience" aria-labelledby="experience-title">
+        <section class="section" id="experience" data-mark="道" aria-labelledby="experience-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">03 / Experi&ecirc;ncia</p>
+            <p class="eyebrow" data-kanji="三">03 / Experi&ecirc;ncia</p>
             <h2 id="experience-title">Viv&ecirc;ncia pr&aacute;tica com mentalidade de <em>produto.</em></h2>
           </div>
           <div class="experience-grid">
@@ -321,9 +387,9 @@
           </div>
         </section>
 
-        <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <section class="section projects-section" id="projects" data-mark="虎" aria-labelledby="projects-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">04 / Projetos</p>
+            <p class="eyebrow" data-kanji="四">04 / Projetos</p>
             <h2 id="projects-title">Projetos constru&iacute;dos em torno de automa&ccedil;&atilde;o, intelig&ecirc;ncia, inclus&atilde;o e <em>sa&uacute;de.</em></h2>
           </div>
           <div
@@ -368,9 +434,9 @@
           </div>
         </section>
 
-        <section class="section" id="skills" aria-labelledby="skills-title">
+        <section class="section" id="skills" data-mark="技" aria-labelledby="skills-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">05 / Habilidades</p>
+            <p class="eyebrow" data-kanji="五">05 / Habilidades</p>
             <h2 id="skills-title">Uma stack t&eacute;cnica em crescimento com profundidade <em>interdisciplinar.</em></h2>
           </div>
           <div class="stack-showcase reveal">
@@ -379,17 +445,17 @@
           <div class="stack-grid" data-render="skills"></div>
         </section>
 
-        <section class="section" id="certifications" aria-labelledby="certifications-title">
+        <section class="section" id="certifications" data-mark="証" aria-labelledby="certifications-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">06 / Certifica&ccedil;&otilde;es</p>
+            <p class="eyebrow" data-kanji="六">06 / Certifica&ccedil;&otilde;es</p>
             <h2 id="certifications-title">Aprendizado focado com dire&ccedil;&atilde;o <em>pr&aacute;tica.</em></h2>
           </div>
           <div class="cert-grid" data-render="certifications"></div>
         </section>
 
-        <section class="section ai-section" id="assistant" aria-labelledby="assistant-title">
+        <section class="section ai-section" id="assistant" data-mark="智" aria-labelledby="assistant-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">07 / Assistente de IA</p>
+            <p class="eyebrow" data-kanji="七">07 / Assistente de IA</p>
             <h2 id="assistant-title">Pergunte ao portf&oacute;lio sobre <em>Pedro.</em></h2>
           </div>
           <div class="assistant-shell reveal">
@@ -417,9 +483,9 @@
           </div>
         </section>
 
-        <section class="section resume-section" id="resume" aria-labelledby="resume-title">
+        <section class="section resume-section" id="resume" data-mark="書" aria-labelledby="resume-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">08 / Curr&iacute;culo</p>
+            <p class="eyebrow" data-kanji="八">08 / Curr&iacute;culo</p>
             <h2 id="resume-title">Gere um curr&iacute;culo atualizado com os dados do <em>portf&oacute;lio.</em></h2>
           </div>
           <div class="resume-panel reveal">
@@ -446,9 +512,9 @@
           </div>
         </section>
 
-        <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <section class="section contact-section" id="contact" data-mark="縁" aria-labelledby="contact-title">
           <div class="section-heading reveal">
-            <p class="eyebrow">09 / Contato</p>
+            <p class="eyebrow" data-kanji="九">09 / Contato</p>
             <h2 id="contact-title">Construa o pr&oacute;ximo passo com <em>Pedro.</em></h2>
           </div>
           <div class="contact-layout">
@@ -502,5 +568,6 @@
     <script src="assets/stack-icons.js?v=20261209-stack-2"></script>
     <script src="script.js?v=20261218-nome-1" defer></script>
     <script src="assets/redesign.js?v=1" defer></script>
+    <script src="assets/katana-intro.js?v=2"></script>
   </body>
 </html>

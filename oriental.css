@@ -1,0 +1,869 @@
+/* Tema oriental: tinta sumi, ouro, vermelhão, nuvens, ondas, o tigre e o samurai do banner do GitHub.
+   Carregado depois de styles.css e redesign.css; muda só o visual. A abertura com o corte de katana
+   fica no fim deste arquivo. */
+
+:root {
+  --bg: #0b0d12;
+  --bg-2: #0d1017;
+  --bg-3: #10141c;
+  --base: 11 13 18;
+  --ink: 245 238 224;
+  --text: #f5efe2;
+  --muted: #d9d1c1;
+  --subtle: #a89f8e;
+  --primary: #d4a24c;
+  --secondary: #c0392b;
+  --accent: #d4a24c;
+  --accent-ink: #1b1306;
+  --vermilion: #d1382b;
+  --gold-soft: #e9c784;
+  --eyebrow: #e0b25e;
+  --highlight: #d4a24c;
+  --card: rgb(245 238 224 / 0.035);
+  --card-strong: rgb(245 238 224 / 0.055);
+  --card-end: rgb(245 238 224 / 0.02);
+  --border: rgb(212 162 76 / 0.16);
+  --border-strong: rgb(212 162 76 / 0.32);
+  --radius: 6px;
+  --mincho: "Shippori Mincho", "Noto Serif JP", "Yu Mincho", serif;
+  --wave-line: rgb(212 162 76 / 0.22);
+}
+
+:root[data-theme="light"] {
+  --bg: #f4eee2;
+  --bg-2: #f1eadc;
+  --bg-3: #ece3d2;
+  --base: 244 238 226;
+  --ink: 40 30 18;
+  --text: #1d1a15;
+  --muted: #3f3829;
+  --subtle: #6b604c;
+  --primary: #9a6a1c;
+  --accent: #a8322a;
+  --accent-ink: #fff8ec;
+  --vermilion: #b3261e;
+  --gold-soft: #8a5f17;
+  --eyebrow: #8a5f17;
+  --highlight: #a8322a;
+  --card: rgb(255 252 244 / 0.7);
+  --card-strong: #fffaf0;
+  --card-end: rgb(255 252 244 / 0.85);
+  --border: rgb(138 95 23 / 0.2);
+  --border-strong: rgb(138 95 23 / 0.38);
+  --wave-line: rgb(138 95 23 / 0.2);
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 85% 0%, rgb(209 56 43 / 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 40%, rgb(212 162 76 / 0.05), transparent 60%),
+    var(--bg);
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse 80% 50% at 85% 0%, rgb(179 38 30 / 0.06), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bg);
+}
+
+h1,
+h2,
+.section-heading h2 {
+  font-family: var(--mincho);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  letter-spacing: -0.01em;
+}
+
+h2 em,
+h1 .accent {
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- topo */
+.top-bar {
+  background: rgb(var(--base) / 0.7);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.brand.compact strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mincho);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand.compact strong::before {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 3px;
+  color: var(--vermilion);
+  content: "侍";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.top-cta {
+  border-color: var(--border-strong);
+}
+
+/* ---------------------------------------------------------------- hero: a cena do banner */
+.hero.section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero.section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+}
+
+.hero-content {
+  grid-column: 2;
+}
+
+.hero-backdrop {
+  z-index: -3;
+  background: url("assets/oriental/cena.webp") 10% 100% / cover no-repeat;
+  mask-image: none;
+}
+
+/* véu de tinta: a cena (torii, samurai, tigre) fica clara à esquerda; o texto, à direita, sobre tinta */
+.hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(var(--base) / 0.75) 0%, rgb(var(--base) / 0) 22%, rgb(var(--base) / 0) 78%, var(--bg) 100%),
+    linear-gradient(270deg, rgb(var(--base) / 0.96) 0%, rgb(var(--base) / 0.88) 34%, rgb(var(--base) / 0.35) 58%, rgb(var(--base) / 0.1) 75%);
+  content: "";
+}
+
+:root[data-theme="light"] .hero-backdrop::after {
+  background:
+    linear-gradient(180deg, rgb(var(--base) / 0.8) 0%, rgb(var(--base) / 0) 22%, rgb(var(--base) / 0) 78%, var(--bg) 100%),
+    linear-gradient(270deg, rgb(var(--base) / 0.97) 0%, rgb(var(--base) / 0.9) 34%, rgb(var(--base) / 0.4) 58%, rgb(var(--base) / 0.1) 75%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-hello {
+  color: var(--eyebrow);
+}
+
+.hero-hello .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--vermilion);
+  box-shadow: 0 0 14px rgb(209 56 43 / 0.7);
+  transform: rotate(45deg);
+}
+
+.hero h1 {
+  font-size: clamp(3.6rem, 8.6vw, 8rem);
+  line-height: 0.95;
+  text-shadow: 0 4px 40px rgb(var(--base) / 0.6);
+}
+
+.hero h1 .accent {
+  background: linear-gradient(180deg, var(--gold-soft), var(--accent) 60%, #a8742a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .hero h1 .accent {
+  background: linear-gradient(180deg, #c2412f, var(--vermilion));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-kanji {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: -0.8rem 0 1.6rem;
+  color: var(--gold-soft);
+  font-family: var(--mincho);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+.hero-kanji::after {
+  flex: 0 0 clamp(3rem, 8vw, 6rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  content: "";
+}
+
+.hero-subtitle {
+  color: var(--text);
+}
+
+.hero-copy {
+  color: var(--muted);
+}
+
+/* retrato em "Sobre mim", como rolo pendurado (kakejiku), com selo vermelho */
+.about-portrait {
+  position: relative;
+  float: right;
+  width: min(42%, 240px);
+  margin: 0.6rem 0 1.6rem 2rem;
+  z-index: 2;
+  padding: 14px 14px 18px;
+  background: linear-gradient(180deg, #1b1510, #120e0a);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 0.7),
+    inset 0 0 0 1px rgb(255 255 255 / 0.03);
+}
+
+:root[data-theme="light"] .about-portrait {
+  background: linear-gradient(180deg, #fffaf0, #efe5d1);
+  box-shadow: 0 30px 60px -24px rgb(60 40 10 / 0.35);
+}
+
+.about-portrait::before,
+.about-portrait::after {
+  display: block;
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #6b4a1f, #3a2710 60%, #22170a);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+  content: "";
+}
+
+.about-portrait::before {
+  inset: -12px -10px auto;
+  width: auto;
+  top: -12px;
+  bottom: auto;
+}
+
+.about-portrait::after {
+  inset: auto -10px -12px;
+  width: auto;
+  top: auto;
+  bottom: -12px;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.hero-seal {
+  position: absolute;
+  right: -16px;
+  bottom: 30px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--vermilion);
+  border-radius: 4px;
+  background: rgb(var(--base) / 0.6);
+  color: var(--vermilion);
+  font-family: var(--mincho);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  transform: rotate(-6deg);
+  backdrop-filter: blur(4px);
+}
+
+/* nuvens auspiciosas que atravessam o céu */
+.hero-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-clouds svg {
+  position: absolute;
+  color: var(--accent);
+  opacity: 0.55;
+  animation: kumo-drift linear infinite;
+}
+
+.hero-clouds svg:nth-child(1) { top: 12%; left: -10%; width: 260px; animation-duration: 70s; }
+.hero-clouds svg:nth-child(2) { top: 24%; left: 40%; width: 180px; animation-duration: 95s; animation-delay: -40s; opacity: 0.35; }
+.hero-clouds svg:nth-child(3) { top: 8%; left: 70%; width: 220px; animation-duration: 85s; animation-delay: -20s; opacity: 0.45; }
+.hero-clouds svg:nth-child(4) { top: 38%; left: 10%; width: 150px; animation-duration: 110s; animation-delay: -70s; opacity: 0.25; }
+
+@keyframes kumo-drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(110vw); }
+}
+
+/* folhas de bordo caindo */
+.hero-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-leaves i {
+  position: absolute;
+  top: -40px;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c2412f' d='M12 1l1.6 4.4 3-2-0.6 4.2 4.4-0.8-2.4 3.4 3.6 1.6-4 1.4 1.4 3.4-4.2-1.2-0.8 4.2-2-2.6V23h-1v-5l-2 2.6-0.8-4.2-4.2 1.2 1.4-3.4-4-1.4 3.6-1.6-2.4-3.4 4.4.8L7.4 3.4l3 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  animation: leaf-fall linear infinite;
+}
+
+.hero-leaves i:nth-child(1) { left: 58%; animation-duration: 13s; animation-delay: 0s; }
+.hero-leaves i:nth-child(2) { left: 72%; animation-duration: 16s; animation-delay: -5s; width: 14px; height: 14px; }
+.hero-leaves i:nth-child(3) { left: 86%; animation-duration: 12s; animation-delay: -8s; }
+.hero-leaves i:nth-child(4) { left: 64%; animation-duration: 18s; animation-delay: -11s; width: 12px; height: 12px; }
+.hero-leaves i:nth-child(5) { left: 94%; animation-duration: 15s; animation-delay: -3s; width: 22px; height: 22px; }
+.hero-leaves i:nth-child(6) { left: 46%; animation-duration: 20s; animation-delay: -14s; width: 12px; height: 12px; }
+
+@keyframes leaf-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  10% { opacity: 0.85; }
+  50% { transform: translate(-60px, 50vh) rotate(220deg); }
+  90% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(30px, 105vh) rotate(420deg); }
+}
+
+/* ondas no pé do hero */
+.hero-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 0;
+  height: clamp(60px, 9vw, 120px);
+  pointer-events: none;
+}
+
+.hero-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-strip {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-scroll-icon {
+  border-color: var(--border-strong);
+}
+
+/* ---------------------------------------------------------------- faixa: vira um mar de seigaiha */
+.marquee {
+  position: relative;
+  border-block-color: var(--border);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23d4a24c' stroke-opacity='.22'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 48px 24px,
+    var(--bg-2);
+}
+
+.marquee span {
+  font-family: var(--mincho);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.marquee i {
+  color: var(--vermilion);
+}
+
+/* ---------------------------------------------------------------- seções */
+.section[data-mark]::after {
+  position: absolute;
+  top: 3.5rem;
+  right: -1rem;
+  z-index: -1;
+  color: var(--accent);
+  content: attr(data-mark);
+  font-family: var(--mincho);
+  font-size: clamp(9rem, 22vw, 17rem);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.045;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+}
+
+.section {
+  isolation: isolate;
+}
+
+.section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--eyebrow);
+}
+
+.section-heading .eyebrow[data-kanji]::before {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 3px;
+  color: var(--vermilion);
+  content: attr(data-kanji);
+  font-family: var(--mincho);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.section-heading .eyebrow::after {
+  flex: 0 0 4rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  content: "";
+}
+
+/* traço de pincel sob a palavra em destaque */
+.section-heading h2 em {
+  position: relative;
+  white-space: nowrap;
+}
+
+.section-heading h2 em::after {
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  bottom: -0.12em;
+  height: 0.28em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23d1382b' d='M2 13c30-6 70-9 110-8 30 1 58 3 86 1-24 4-50 7-80 7-40 0-80 2-116 5-2-2-1-4 0-5z' opacity='.85'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  content: "";
+  z-index: -1;
+}
+
+/* ---------------------------------------------------------------- cartões com cantos de moldura */
+.about-card,
+.timeline-card,
+.experience-card,
+.project-card,
+.skill-card,
+.cert-card,
+.resume-panel,
+.assistant-shell,
+.contact-form,
+.principles article {
+  position: relative;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--card-strong), var(--card-end));
+}
+
+.about-card::before,
+.timeline-card::before,
+.experience-card::before,
+.resume-panel::before,
+.assistant-shell::before,
+.contact-form::before,
+.principles article::before {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 18px 1.5px,
+    linear-gradient(var(--accent), var(--accent)) top left / 1.5px 18px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 18px 1.5px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1.5px 18px;
+  background-repeat: no-repeat;
+  content: "";
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.experience-card:hover,
+.principles article:hover,
+.cert-card:hover,
+.project-card:hover {
+  border-color: var(--border-strong);
+}
+
+.principles article span,
+.project-index {
+  color: var(--vermilion);
+  font-family: var(--mincho);
+  font-weight: 800;
+}
+
+.timeline-dot {
+  border-radius: 2px;
+  background: var(--vermilion);
+  box-shadow: 0 0 0 4px rgb(209 56 43 / 0.18);
+  transform: rotate(45deg);
+}
+
+.timeline-meta {
+  color: var(--eyebrow);
+}
+
+.subject-grid li,
+.skill-badges span {
+  border-color: var(--border);
+}
+
+.button {
+  border-radius: 3px;
+}
+
+.button.primary {
+  background: linear-gradient(180deg, var(--gold-soft), var(--accent));
+  color: var(--accent-ink);
+}
+
+:root[data-theme="light"] .button.primary {
+  background: var(--accent);
+}
+
+.button.secondary {
+  border-color: var(--border-strong);
+}
+
+.project-cta {
+  color: var(--accent);
+}
+
+.carousel-dot.is-active::after {
+  background: var(--vermilion);
+}
+
+/* contato: ondas no rodapé da página */
+.contact-section {
+  padding-bottom: 9rem;
+}
+
+.contact-section::before {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23d4a24c' stroke-opacity='.28'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 48px 24px;
+  content: "";
+  mask-image: linear-gradient(180deg, transparent, #000);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- telas menores */
+@media (max-width: 980px) {
+  /* no celular a cena vira uma faixa no alto (samurai e tigre) e o texto vem embaixo, sobre a tinta */
+  .hero-backdrop {
+    bottom: auto;
+    height: 56svh;
+    background-image: url("assets/oriental/cena-celular.webp");
+    background-position: center 30%;
+    background-size: cover;
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .hero-backdrop::after {
+    background: linear-gradient(180deg, rgb(var(--base) / 0.6) 0%, rgb(var(--base) / 0) 22%, rgb(var(--base) / 0) 60%, var(--bg) 100%);
+  }
+
+  :root[data-theme="light"] .hero-backdrop::after {
+    background: linear-gradient(180deg, rgb(var(--base) / 0.65) 0%, rgb(var(--base) / 0) 22%, rgb(var(--base) / 0) 60%, var(--bg) 100%);
+  }
+
+  .hero.section {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 0;
+    padding-top: 44svh;
+    padding-bottom: 2rem;
+  }
+
+  .hero-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .about-portrait {
+    float: none;
+    width: min(70%, 240px);
+    margin: 0.4rem auto 2.2rem;
+  }
+
+  .hero-seal {
+    width: 46px;
+    height: 46px;
+    font-size: 0.85rem;
+  }
+
+  .section[data-mark]::after {
+    right: -2rem;
+    opacity: 0.04;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-clouds svg,
+  .hero-leaves i {
+    animation: none;
+  }
+
+  .hero-leaves {
+    display: none;
+  }
+}
+
+/* ================================================================ abertura: site falso + corte de katana
+   Só roda quando o script no <head> marca <html class="ki-play">. */
+.ki {
+  display: none;
+}
+
+html.ki-play,
+html.ki-play body {
+  overflow: hidden;
+}
+
+html.ki-play .ki {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  cursor: pointer;
+}
+
+.ki-half {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+/* a linha do corte vai de 70% da altura na esquerda até 30% na direita */
+.ki.is-cut .ki-a { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 70%); }
+.ki.is-cut .ki-b { clip-path: polygon(0 70%, 100% 30%, 100% 100%, 0 100%); }
+
+/* o "portfólio" falso: um currículo em branco, sem graça, e embaçado */
+.fake {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #d9d9d6;
+  color: #222;
+  font-family: "Times New Roman", Times, serif;
+  filter: blur(2.4px) grayscale(1) contrast(0.9);
+  transform: scale(1.03);
+}
+
+.fake-page {
+  position: absolute;
+  top: 4vh;
+  bottom: -4vh;
+  left: 50%;
+  width: min(92vw, 720px);
+  padding: 6vh 7%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+  transform: translateX(-50%);
+}
+
+.fake-name {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+
+.fake-role {
+  margin: 0.2rem 0 0.4rem;
+  color: #555;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.fake-contact {
+  margin: 0;
+  color: #777;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+}
+
+.fake-page hr {
+  margin: 1.4rem 0 0.4rem;
+  border: 0;
+  border-top: 1px solid #bbb;
+}
+
+.fake-h {
+  margin: 1.4rem 0 0.7rem;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fake-line {
+  display: block;
+  height: 0.6rem;
+  margin-bottom: 0.65rem;
+  border-radius: 2px;
+  background: #e2e2e0;
+}
+
+.fake-line.short {
+  background: #cfcfcc;
+}
+
+/* o corte: a lâmina risca a tela na diagonal, de 70% da altura na esquerda até 30% na direita.
+   O script calcula o ângulo e o comprimento (--ki-ang, --ki-len) para o tamanho da tela. */
+.ki-blade {
+  position: absolute;
+  left: 0;
+  top: 70%;
+  z-index: 2;
+  width: var(--ki-len, 110vw);
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 12%, #fff 88%, rgb(255 255 255 / 0));
+  box-shadow: 0 0 8px #fff, 0 0 22px #ffd27a, 0 0 46px #d1382b;
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(var(--ki-ang, -20deg)) scaleX(0);
+  pointer-events: none;
+}
+
+.ki-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ki.is-slash .ki-blade {
+  animation: ki-draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.ki.is-slash .ki-flash {
+  animation: ki-flash 0.5s ease-out 0.38s;
+}
+
+.ki.is-slash .ki-half {
+  animation: ki-shake 0.22s linear 0.4s;
+}
+
+.ki.is-split .ki-blade {
+  animation: ki-fade 0.6s ease-out forwards;
+}
+
+.ki.is-split .ki-a {
+  animation: ki-open-a 1.4s cubic-bezier(0.55, 0, 0.3, 1) forwards;
+}
+
+.ki.is-split .ki-b {
+  animation: ki-open-b 1.4s cubic-bezier(0.55, 0, 0.3, 1) forwards;
+}
+
+@keyframes ki-draw {
+  to { transform: translateY(-50%) rotate(var(--ki-ang, -20deg)) scaleX(1); }
+}
+
+@keyframes ki-flash {
+  0% { opacity: 0; }
+  25% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes ki-shake {
+  25% { transform: translate(4px, -3px); }
+  50% { transform: translate(-4px, 3px); }
+  75% { transform: translate(2px, -1px); }
+}
+
+@keyframes ki-fade {
+  from { transform: translateY(-50%) rotate(var(--ki-ang, -20deg)) scaleX(1); }
+  to { transform: translateY(-50%) rotate(var(--ki-ang, -20deg)) scaleX(1); opacity: 0; }
+}
+
+/* as metades se afastam perpendicularmente ao corte */
+@keyframes ki-open-a {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  15% { transform: translate(-0.6vw, -1.4vh) rotate(-0.6deg); }
+  100% { transform: translate(-18vw, -75vh) rotate(-7deg); opacity: 0; }
+}
+
+@keyframes ki-open-b {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  15% { transform: translate(0.6vw, 1.4vh) rotate(0.6deg); }
+  100% { transform: translate(18vw, 75vh) rotate(7deg); opacity: 0; }
+}
+
+.ki-skip {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font: 600 0.8rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.ki.is-split .ki-skip {
+  display: none;
+}
+
+
+/* "Sobre mim": o cartão volta a ter moldura e abraça a foto */
+.about-card {
+  display: flow-root;
+  padding: 2rem 2.2rem;
+}
+
+.principles article {
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    padding: 1.4rem 1.2rem;
+  }
+}
