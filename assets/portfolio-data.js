@@ -1,6 +1,6 @@
 window.portfolioData = {
   person: {
-    name: "Pedro Augusto",
+    name: "Pedro Alvim",
     location: "Brasília, DF - Brasil",
     phone: "(61) 98654-2635",
     email: "pedroreis55alvim@gmail.com",

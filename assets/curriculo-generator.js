@@ -191,7 +191,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "pedro-augusto-curriculo.txt";
+    link.download = "pedro-alvim-curriculo.txt";
     link.click();
     URL.revokeObjectURL(url);
   }

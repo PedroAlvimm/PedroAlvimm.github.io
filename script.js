@@ -499,7 +499,7 @@ const assistantKnowledge = [
   {
     match: ["quem", "pedro", "sobre", "who", "about"],
     answer:
-      "Pedro Augusto é profissional de Educação Física em Brasília, DF, estudante de Análise e Desenvolvimento de Sistemas, residente em IA e pós-graduando em Ciência de Dados e Inteligência Artificial. Sua direção combina saúde, acessibilidade, IA, dados e engenharia de software.",
+      "Pedro Alvim é profissional de Educação Física em Brasília, DF, estudante de Análise e Desenvolvimento de Sistemas, residente em IA e pós-graduando em Ciência de Dados e Inteligência Artificial. Sua direção combina saúde, acessibilidade, IA, dados e engenharia de software.",
   },
   {
     match: ["tecnologias", "estuda", "stack", "habilidades", "technologies", "studying", "skills"],

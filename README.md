@@ -1,6 +1,6 @@
-# Pedro Augusto Portfolio
+# Pedro Alvim Portfolio
 
-Portfolio pessoal de Pedro Augusto, publicado como site estatico com HTML, CSS e JavaScript.
+Portfolio pessoal de Pedro Alvim, publicado como site estatico com HTML, CSS e JavaScript.
 
 Link esperado no GitHub Pages:
 

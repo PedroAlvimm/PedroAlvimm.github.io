@@ -78,7 +78,7 @@
   }
 
   function renderProject() {
-    document.title = `${project.title} | Pedro Augusto`;
+    document.title = `${project.title} | Pedro Alvim`;
 
     const hero = document.createElement("header");
     hero.className = "project-detail-hero reveal is-visible";
