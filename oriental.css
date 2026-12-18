@@ -412,7 +412,7 @@ h1 .accent {
 .section[data-mark]::after {
   position: absolute;
   top: 3.5rem;
-  right: -1rem;
+  right: 0;
   z-index: -1;
   color: var(--accent);
   content: attr(data-mark);
@@ -425,8 +425,10 @@ h1 .accent {
   writing-mode: vertical-rl;
 }
 
+/* o kanji de fundo nunca alarga a página (no celular isso empurrava o menu e os botões fixos para fora) */
 .section {
   isolation: isolate;
+  overflow-x: clip;
 }
 
 .section-heading .eyebrow {
@@ -631,7 +633,8 @@ h1 .accent {
   }
 
   .section[data-mark]::after {
-    right: -2rem;
+    right: 0;
+    font-size: 8rem;
     opacity: 0.04;
   }
 }
