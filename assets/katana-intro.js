@@ -73,7 +73,11 @@
     }
   }
 
-  ki.addEventListener("click", skip);
+  ki.addEventListener("click", function (event) {
+    // o link da versão profissional navega direto, sem disparar o corte
+    if (event.target.closest(".ki-pro")) return;
+    skip();
+  });
   document.addEventListener("keydown", onKey);
   later(slash, 1700);
 })();

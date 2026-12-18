@@ -831,11 +831,20 @@ html.ki-play .ki {
   100% { transform: translate(18vw, 75vh) rotate(7deg); opacity: 0; }
 }
 
-.ki-skip {
+.ki-actions {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
   z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ki.is-split .ki-actions {
+  display: none;
+}
+
+.ki-skip {
   padding: 0.45rem 0.9rem;
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 3px;
@@ -846,8 +855,8 @@ html.ki-play .ki {
   cursor: pointer;
 }
 
-.ki.is-split .ki-skip {
-  display: none;
+.ki-pro {
+  text-decoration: none;
 }
 
 
@@ -866,4 +875,35 @@ html.ki-play .ki {
   .about-card {
     padding: 1.4rem 1.2rem;
   }
+}
+
+/* troca para a versão profissional (o visual anterior, sem o tema oriental) */
+.version-switch {
+  position: fixed;
+  top: calc(var(--topbar, 4.55rem) + 0.8rem);
+  right: 1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgb(var(--base) / 0.85);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+  transition: border-color 0.2s;
+}
+
+.version-switch:hover,
+.version-switch:focus-visible {
+  border-color: var(--accent);
+}
+
+.version-switch span {
+  color: var(--accent);
 }

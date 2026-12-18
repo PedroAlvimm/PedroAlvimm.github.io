@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&amp;display=swap" />
-    <link rel="stylesheet" href="oriental.css?v=2" />
+    <link rel="stylesheet" href="oriental.css?v=4" />
     <script>
       // Abertura com corte de katana: na primeira visita da aba ou com ?intro, e nunca com "reduzir movimento".
       (function () {
@@ -107,7 +107,10 @@
       <div class="ki-half ki-b"></div>
       <div class="ki-flash"></div>
       <div class="ki-blade"></div>
-      <button class="ki-skip" type="button" tabindex="-1">Pular</button>
+      <div class="ki-actions">
+        <a class="ki-skip ki-pro" href="profissional.html" tabindex="-1">Ver vers&atilde;o profissional</a>
+        <button class="ki-skip" type="button" tabindex="-1">Pular</button>
+      </div>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="kumo" viewBox="0 0 240 90">
@@ -116,6 +119,7 @@
       </symbol>
     </svg>
     <a class="skip-link" href="#main">Pular para o conte&uacute;do</a>
+    <a class="version-switch" href="profissional.html">Ver vers&atilde;o profissional <span aria-hidden="true">&rarr;</span></a>
     <div class="site-shell">
       <aside class="sidebar" id="sidebar-navigation" aria-label="Navega&ccedil;&atilde;o principal" aria-hidden="true">
         <a class="brand" href="#home" aria-label="In&iacute;cio de Pedro Alvim">
@@ -568,6 +572,6 @@
     <script src="assets/stack-icons.js?v=20261209-stack-2"></script>
     <script src="script.js?v=20261218-nome-1" defer></script>
     <script src="assets/redesign.js?v=1" defer></script>
-    <script src="assets/katana-intro.js?v=2"></script>
+    <script src="assets/katana-intro.js?v=3"></script>
   </body>
 </html>
