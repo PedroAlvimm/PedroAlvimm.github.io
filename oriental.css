@@ -909,7 +909,6 @@ html.ki-play .ki {
   text-decoration: none;
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
-  transition: border-color 0.2s;
 }
 
 .version-switch:hover,
@@ -919,4 +918,25 @@ html.ki-play .ki {
 
 .version-switch span {
   color: var(--accent);
+}
+
+.version-switch {
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s, border-color 0.2s;
+}
+
+/* escondido ao rolar; volta se alguém chegar nele pelo teclado */
+.version-switch.is-hidden:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.6rem);
+  pointer-events: none;
+}
+
+
+/* no celular as certificações ficam uma por linha: sem a altura mínima pensada para 4 colunas */
+@media (max-width: 760px) {
+  .cert-card {
+    min-height: 0;
+    padding-block: 1.2rem;
+  }
 }

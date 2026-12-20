@@ -56,6 +56,8 @@
       }
       .version-switch:hover { border-color: var(--accent); }
       .version-switch b { color: #d1382b; font-family: "Yu Mincho", serif; }
+      .version-switch { transition: opacity 0.25s, transform 0.25s, visibility 0.25s, border-color 0.2s; }
+      .version-switch.is-hidden:not(:focus-visible) { opacity: 0; visibility: hidden; transform: translateY(-0.6rem); pointer-events: none; }
     </style>
     <script type="application/ld+json">
       {
@@ -528,5 +530,6 @@
     <script src="assets/stack-icons.js?v=20261209-stack-2"></script>
     <script src="script.js?v=20261218-nome-1" defer></script>
     <script src="assets/redesign.js?v=1" defer></script>
+    <script src="assets/version-switch.js?v=1" defer></script>
   </body>
 </html>
